@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63" height="26" viewBox="0 0 92 38" role="img" aria-labelledby="title">
+  <title id="title">arXiv</title>
+  <defs>
+    <linearGradient id="ground" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#140807"/>
+      <stop offset=".55" stop-color="#2a0b08"/>
+      <stop offset="1" stop-color="#100605"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="91" height="37" rx="13" fill="url(#ground)" stroke="#8e342b"/>
+  <path d="M36 7.5H83 M36 30.5H83" stroke="#86231b" stroke-width="3" opacity=".8"/>
+  <path d="M36 7.5H83 M36 30.5H83" stroke="#ff8461" stroke-width="1"/>
+  <g transform="translate(9 9)" fill="none" stroke="#ff946f" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M4.5 2h7l4 4v12h-11z M11.5 2v4h4 M7.5 10h5 M7.5 13.5h4"/>
+  </g>
+  <text x="59.5" y="24.8" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="bold" letter-spacing=".4" fill="#ffd2b3" stroke="#d04a38" stroke-width=".35">arXiv</text>
+</svg>

@@ -1,0 +1,6 @@
+base_model: models/Wan-AI/Wan2.1-T2V-14B-Diffusers
+lora_rank: 32
+lora_alpha: 32
+flow_shift: 3.0
+num_frames: 81
+attention_backend: null

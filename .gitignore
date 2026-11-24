@@ -1,0 +1,13 @@
+*__pycache__
+*.pyc
+*.egg-info
+core.[0-9]*
+._*
+/models/
+/output/
+/vis_*/
+/wandb/
+/data/DL3DV-10K
+/data/DL3DV-S2S3D
+/dataset_processing/Video-Depth-Anything
+/configs/wandb.txt

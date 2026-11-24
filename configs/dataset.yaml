@@ -1,0 +1,32 @@
+width: 960
+height: 544
+fps: 24
+num_frames: 124
+frame_stride: 1
+clips_per_scene: 12
+reconstruction:
+  iterations: 30000
+  ssim_weight: 0.2
+decolorization:
+  gray: 0.8
+anchors:
+  min_anchors: 1
+  max_anchors: 9
+  dilate_frac: 0.5
+  bins:
+    - {range: [1, 1], probability: 0.40}
+    - {range: [2, 3], probability: 0.30}
+    - {range: [4, 6], probability: 0.20}
+    - {range: [7, 9], probability: 0.10}
+painting:
+  optimize_rounds: 1500
+  lr: 0.01
+  ssim_weight: 0.2
+  batch: 4
+  projection_tol: 0.3
+depth:
+  vda_percentiles: [1, 99]
+  gs_percentiles: [2, 98]
+gt_head:
+  frames: 34
+  noise: 0.03
