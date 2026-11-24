@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -e
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 
-python infer_h3.py \
+python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
   --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
   --clip_dir data/DL3DV-S2S3D \

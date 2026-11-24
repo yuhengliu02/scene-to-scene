@@ -95,22 +95,24 @@ pip install -e .
 
 ### Step 2: Download Base Models
 
+Run the download, inference, training and distillation commands from the repository root.
+
 All S2S3D models are LoRA adapters, so the base models are required.
 
 **Wan2.1** ([Wan2.1-T2V-1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers) and [Wan2.1-T2V-14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B-Diffusers)):
 
 ```bash
 # Wan2.1-T2V-1.3B
-python download_wan2.1.py --model 1.3B
+python scripts/download/download_wan2.1.py --model 1.3B
 
 # Wan2.1-T2V-14B
-python download_wan2.1.py --model 14B
+python scripts/download/download_wan2.1.py --model 14B
 ```
 
 **MiniMax-H3** ([MiniMax-H3 Ref2VA](https://huggingface.co/MiniMaxAI/MiniMax-H3)):
 
 ```bash
-python download_h3.py
+python scripts/download/download_h3.py
 ```
 
 ### Step 3: Download S2S3D Models
@@ -124,7 +126,7 @@ python download_h3.py
 
 ```bash
 # Option 1: Using our download script
-python download_s2s3d_models.py
+python scripts/download/download_s2s3d_models.py
 
 # Option 2: Manual download from Hugging Face
 # Visit: https://huggingface.co/Yuheng02/S2S3D
@@ -182,6 +184,7 @@ cd dataset_processing
 # Download the tools (see dataset_processing/README.md)
 # Then run the whole pipeline
 TOTAL_SPLIT=200 ./run_pipeline.sh 1 2 3 4  # Process splits 1-4 out of 200
+cd ..
 ```
 
 **Output**: Each clip contains:
@@ -240,7 +243,7 @@ All models take the same inputs, read from a clip folder:
 
 ```bash
 # Basic usage
-python infer_wan.py \
+python scripts/inference/infer_wan.py \
   --config configs/wan21_1p3b.yaml \
   --ckpt_path models/S2S3D/Wan2.1-1.3B/wan2.1-1.3b.safetensors \
   --clip_dir data/DL3DV-S2S3D \
@@ -253,13 +256,13 @@ python infer_wan.py \
   --devices cuda:0,cuda:1,cuda:2,cuda:3,cuda:4,cuda:5,cuda:6,cuda:7
 
 # Or use the provided script
-./infer_wan_1p3b.sh
+./scripts/inference/infer_wan_1p3b.sh
 ```
 
 ### Wan2.1-14B
 
 ```bash
-python infer_wan.py \
+python scripts/inference/infer_wan.py \
   --config configs/wan21_14b.yaml \
   --ckpt_path models/S2S3D/Wan2.1-14B/wan2.1-14b.safetensors \
   --clip_dir data/DL3DV-S2S3D \
@@ -272,7 +275,7 @@ python infer_wan.py \
   --devices cuda:0
 
 # Or use the provided script
-./infer_wan_14b.sh
+./scripts/inference/infer_wan_14b.sh
 ```
 
 **Parameters**:
@@ -284,7 +287,7 @@ python infer_wan.py \
 ### H3 Teacher
 
 ```bash
-python infer_h3.py \
+python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
   --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
   --clip_dir data/DL3DV-S2S3D \
@@ -295,7 +298,7 @@ python infer_h3.py \
   --devices cuda:0
 
 # Or use the provided script
-./infer_h3_teacher.sh
+./scripts/inference/infer_h3_teacher.sh
 ```
 
 ### H3 Student
@@ -303,7 +306,7 @@ python infer_h3.py \
 The Student is distilled from the Teacher and generates a 124-frame clip in 8 or 4 steps:
 
 ```bash
-python infer_h3.py \
+python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
   --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
   --pdd_path models/S2S3D/H3-Student/h3-student.safetensors \
@@ -315,7 +318,7 @@ python infer_h3.py \
   --devices cuda:0
 
 # Or use the provided script
-./infer_h3_student.sh
+./scripts/inference/infer_h3_student.sh
 ```
 
 **Parameters**:
@@ -337,11 +340,11 @@ The H3 models read the pre-encoded `latents.safetensors` and `text.safetensors` 
 ### Training H3 Teacher
 
 ```bash
-./train_h3_teacher.sh
+./scripts/training/train_h3_teacher.sh
 ```
 
 **Configuration**:
-- Edit `train_h3_teacher.sh` to customize:
+- Edit `scripts/training/train_h3_teacher.sh` to customize:
   - Data paths (`DATA_ROOT`)
   - Model paths (`H3_ROOT`)
   - Training hyperparameters (LoRA rank, learning rate, gradient accumulation, etc.)
@@ -358,11 +361,11 @@ The MiniMax-H3 transformer is sharded across all GPUs, so the Teacher is trained
 
 ```bash
 # Distill the Teacher into a few-step Student
-./distill_h3_student.sh
+./scripts/distillation/distill_h3_student.sh
 ```
 
 **Configuration**:
-- Similar to Teacher training, edit `distill_h3_student.sh` for custom settings
+- Similar to Teacher training, edit `scripts/distillation/distill_h3_student.sh` for custom settings
 - Requires a trained Teacher LoRA (`TEACHER_LORA`)
 
 The Student is trained with Parallel Decoding Distillation on a 32-interval time grid and supports 8-step and 4-step sampling with the same checkpoint. Distillation is data-free: it only reads the conditions of the training clips. Our Student uses 32 GPUs.
@@ -396,13 +399,12 @@ scene-to-scene/
 ├── models/                     # Model checkpoints
 ├── output/                     # Training outputs
 ├── s2s3d/                      # Core S2S3D modules
-├── infer_wan.py                # Wan2.1-1.3B / Wan2.1-14B inference script
-├── infer_h3.py                 # H3 Teacher / H3 Student inference script
-├── train_h3_teacher.py         # H3 Teacher training script
-├── distill_h3_student.py       # H3 Student distillation script
-├── download_wan2.1.py          # Download Wan2.1 base models
-├── download_h3.py              # Download MiniMax-H3 base model
-└── download_s2s3d_models.py    # Download S2S3D models
+├── scripts/
+│   ├── download/               # Base models and S2S3D adapters
+│   ├── inference/              # Wan2.1 and H3 inference scripts
+│   ├── training/               # H3 Teacher training
+│   └── distillation/           # H3 Student distillation
+└── pyproject.toml              # Package metadata and dependencies
 ```
 
 <a name="acknowledgments"></a>

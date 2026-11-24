@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s2s3d"
+version = "1.0.0"
+description = "Scene-to-Scene Translation in 3D with Video Generative Priors"
+requires-python = ">=3.10"
+dependencies = [
+    "torch==2.7.1",
+    "torchvision==0.22.1",
+    "torchaudio==2.7.1",
+    "diffusers==0.39.0",
+    "transformers==4.57.1",
+    "peft==0.17.1",
+    "accelerate",
+    "gsplat==1.5.3",
+    "safetensors",
+    "einops",
+    "imageio",
+    "imageio[ffmpeg]",
+    "av",
+    "pillow",
+    "numpy",
+    "pyyaml",
+    "tqdm",
+    "ftfy",
+    "pandas",
+    "sentencepiece",
+    "protobuf",
+    "modelscope",
+    "huggingface_hub",
+    "wandb",
+]
+
+[tool.setuptools.packages.find]
+include = ["s2s3d", "s2s3d.*", "diffsynth", "diffsynth.*"]
+exclude = ["*.__pycache__"]
+namespaces = true
+
+[tool.setuptools.package-data]
+diffsynth = ["LICENSE", "utils/ses/README.md"]

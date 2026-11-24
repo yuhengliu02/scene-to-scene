@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -e
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 
-python infer_wan.py \
+python scripts/inference/infer_wan.py \
   --config configs/wan21_14b.yaml \
   --ckpt_path models/S2S3D/Wan2.1-14B/wan2.1-14b.safetensors \
   --clip_dir data/DL3DV-S2S3D \

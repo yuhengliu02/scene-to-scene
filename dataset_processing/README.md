@@ -41,11 +41,11 @@ python download_tools.py --tools captioner
 
 ### Step 3: Download the MiniMax-H3 Components
 
-Run this from the repository root. The transformer is not needed for dataset processing.
+Return to the repository root after Step 2 to download the video VAE, text encoder and processor used by the pipeline.
 
 ```bash
 cd ..
-python download_h3.py --components video_vae text_encoder processor
+python scripts/download/download_h3.py --components video_vae text_encoder processor
 ```
 
 ### Step 4: Project Structure
@@ -64,6 +64,8 @@ scene-to-scene/
 │   │   └── Qwen3-VL-30B-A3B-Instruct/
 │   └── MiniMaxAI/
 │       └── MiniMax-H3/
+├── scripts/download/
+│   └── download_h3.py
 └── dataset_processing/
     ├── Video-Depth-Anything/
     ├── reconstruct_gaussians.py
@@ -100,7 +102,13 @@ If a scene folder also contains `sparse_pc.ply` or a COLMAP model (`colmap/spars
 
 ## Usage
 
-All commands are run inside `dataset_processing/`. Every script accepts `--split` and `--total_split` for parallel processing and skips work that is already done.
+From the repository root, enter the processing directory before running the commands below.
+
+```bash
+cd dataset_processing
+```
+
+Every processing script accepts `--split` and `--total_split` for parallel processing and skips work that is already done.
 
 ### Run the Whole Pipeline
 

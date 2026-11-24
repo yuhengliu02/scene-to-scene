@@ -41,7 +41,7 @@ def require(files, names):
         value = files[name]
         paths = value if isinstance(value, list) else [value]
         if not paths or not all(os.path.exists(p) for p in paths):
-            raise FileNotFoundError(f"MiniMax-H3 component '{name}' is missing, run download_h3.py first")
+            raise FileNotFoundError(f"MiniMax-H3 component '{name}' is missing, run python scripts/download/download_h3.py first")
 
 
 def load_pipeline(root=None, components=("video_vae",), device="cuda", vram_config=None, vram_limit=None):
