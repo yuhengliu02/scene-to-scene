@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="30" viewBox="0 0 156 30" role="img" aria-labelledby="title">
+  <title id="title">Introduction</title>
+  <rect x=".5" y=".5" width="155" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H147 M28 25.25H147" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H147 M28 25.25H147" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 5C7 3 4.5 3.5 2 4v12c3-.7 5.3-.5 8 1 2.7-1.5 5-1.7 8-1V4c-2.5-.5-5-1-8 1z M10 5v12"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Introduction</text>
+</svg>

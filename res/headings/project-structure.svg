@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="197" height="30" viewBox="0 0 197 30" role="img" aria-labelledby="title">
+  <title id="title">Project Structure</title>
+  <rect x=".5" y=".5" width="196" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H188 M28 25.25H188" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H188 M28 25.25H188" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="2" width="6" height="4.5" rx="1"/><path d="M10 6.5v3.2 M4.5 13v-3.3h11V13"/><rect x="2" y="13" width="5" height="4.5" rx="1"/><rect x="13" y="13" width="5" height="4.5" rx="1"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Project Structure</text>
+</svg>

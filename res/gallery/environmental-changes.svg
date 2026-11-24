@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="40" viewBox="0 0 280 40" role="img" aria-labelledby="title">
+  <title id="title">Environmental Changes</title>
+  <style>
+    text { fill: #442c2a; font: bold 17px Georgia, 'Times New Roman', serif; }
+    .compact { display: none; }
+    @media (prefers-color-scheme: dark) { text { fill: #f3d9cb; } }
+    @media (max-width: 180px) {
+      .wide { display: none; }
+      .compact { display: inline; font-size: 20px; }
+    }
+  </style>
+  <text class="wide" x="140" y="24" text-anchor="middle">Environmental Changes</text>
+  <text class="compact" text-anchor="middle"><tspan x="140" y="16">Environmental</tspan><tspan x="140" y="37">Changes</tspan></text>
+</svg>

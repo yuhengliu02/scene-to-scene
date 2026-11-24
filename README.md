@@ -17,21 +17,51 @@
   <sup>1</sup>&nbsp;<em>UC&nbsp;Irvine</em> &ensp;·&ensp; <sup>2</sup>&nbsp;<em>City&nbsp;University&nbsp;of&nbsp;Hong&nbsp;Kong</em> &ensp;·&ensp; <sup>3</sup>&nbsp;<em>Netflix</em>
 </p>
 
+<a href="https://youtu.be/CqyH2YdvOxE"><img src="res/watch-4k-demo.svg" width="100%" alt="Click to watch the 4K demo on YouTube"></a>
+
 </div>
 
 
-## Updates
+<a name="updates"></a>
+
+## ![Updates](res/headings/updates.svg)
 
 - **[2026-11]** 🎉 Initial release of code and the Wan2.1-1.3B model
 
 
-## Introduction
+<a name="introduction"></a>
 
-Scene-to-scene translation seeks to alter a 3D scene's appearance consistently across viewpoints, yet collecting paired multi-view editing data at scale remains a bottleneck. We present S2S3D, a unified framework that pairs an image editor for editing sparse anchor views with a shared video generative prior for multi-view propagation. Our key insight is that fitting edited anchors to a decolorized Gaussian scene casts multi-view propagation as geometry-conditioned video completion, enabling us to fine-tune the video prior only on unedited videos. Throughout generation, the Gaussian scene serves as an evolving spatial memory: with geometry fixed, it accumulates generated appearance across clips and renders updated views to condition subsequent clips. Finally, joint geometry and appearance fitting consolidates the generated video into a renderable scene. Without task-specific retraining, S2S3D matches specialized methods across artistic stylization, interior redesign, environmental changes, and lighting modification. 
+## ![Introduction](res/headings/introduction.svg)
+
+S2S3D turns a few edited views into a consistently edited, renderable 3D scene by guiding video generation with 3D Gaussians, without requiring paired multi-view editing data.
 
 This repository provides the dataset processing pipeline on DL3DV-10K, inference code for four models (Wan2.1-1.3B, Wan2.1-14B, MiniMax-H3 Teacher and MiniMax-H3 Student), training code for the MiniMax-H3 Teacher, and the distillation of the Teacher into the few-step Student with Parallel Decoding Distillation.
 
-## Environment Setup
+<a name="gallery"></a>
+
+## ![Gallery](res/headings/gallery.svg)
+
+<p align="center">
+  <a href="https://youtu.be/175e4ZA5DlU"><img src="res/artistic-stylization-cover.webp" width="31%" alt="Watch Artistic Stylization on YouTube"></a>&nbsp;
+  <a href="https://youtu.be/XSr_8KY0WKo"><img src="res/interior-redesign-cover.webp" width="31%" alt="Watch Interior Redesign on YouTube"></a>&nbsp;
+  <a href="https://youtu.be/ONJaKi0lwks"><img src="res/environmental-changes-cover.webp" width="31%" alt="Watch Environmental Changes on YouTube"></a><br>
+  <a href="https://youtu.be/175e4ZA5DlU"><img src="res/gallery/artistic-stylization.svg" width="31%" alt="Artistic Stylization"></a>&nbsp;
+  <a href="https://youtu.be/XSr_8KY0WKo"><img src="res/gallery/interior-redesign.svg" width="31%" alt="Interior Redesign"></a>&nbsp;
+  <a href="https://youtu.be/ONJaKi0lwks"><img src="res/gallery/environmental-changes.svg" width="31%" alt="Environmental Changes"></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/Hl8zqWxVitU"><img src="res/lighting-modification-cover.webp" width="31%" alt="Watch Lighting Modification on YouTube"></a>&nbsp;
+  <a href="https://youtu.be/oM3WgxYwUEw"><img src="res/stranger-things-cover.webp" width="31%" alt="Watch Stranger Things on YouTube"></a>&nbsp;
+  <a href="https://youtu.be/CqyH2YdvOxE"><img src="res/main-promo-cover.webp" width="31%" alt="Watch Main Demo on YouTube"></a><br>
+  <a href="https://youtu.be/Hl8zqWxVitU"><img src="res/gallery/lighting-modification.svg" width="31%" alt="Lighting Modification"></a>&nbsp;
+  <a href="https://youtu.be/oM3WgxYwUEw"><img src="res/gallery/stranger-things.svg" width="31%" alt="Stranger Things"></a>&nbsp;
+  <a href="https://youtu.be/CqyH2YdvOxE"><img src="res/gallery/main-promo.svg" width="31%" alt="Main Demo"></a>
+</p>
+
+<a name="environment-setup"></a>
+
+## ![Environment Setup](res/headings/environment-setup.svg)
 
 ### Prerequisites
 
@@ -125,7 +155,9 @@ models/
         └── h3-student.safetensors
 ```
 
-## Dataset
+<a name="dataset"></a>
+
+## ![Dataset](res/headings/dataset.svg)
 
 ### DL3DV-S2S3D Dataset
 
@@ -191,7 +223,9 @@ data/DL3DV-S2S3D/
 └── ...
 ```
 
-## Inference
+<a name="inference"></a>
+
+## ![Inference](res/headings/inference.svg)
 
 All models take the same inputs, read from a clip folder:
 
@@ -292,7 +326,9 @@ python infer_h3.py \
 
 The H3 models read the pre-encoded `latents.safetensors` and `text.safetensors` of a clip when they exist, and encode the videos, anchor images and prompt on the fly otherwise.
 
-## Training
+<a name="training"></a>
+
+## ![Training](res/headings/training.svg)
 
 ### Data Preparation
 
@@ -347,7 +383,9 @@ OUTPUT_PATH/
 
 Training resumes from the latest checkpoint in `OUTPUT_PATH` when it is launched again.
 
-## Project Structure
+<a name="project-structure"></a>
+
+## ![Project Structure](res/headings/project-structure.svg)
 
 ```
 scene-to-scene/
@@ -367,14 +405,18 @@ scene-to-scene/
 └── download_s2s3d_models.py    # Download S2S3D models
 ```
 
-## Acknowledgments
+<a name="acknowledgments"></a>
+
+## ![Acknowledgments](res/headings/acknowledgments.svg)
 
 We thank the following projects for their inspiring work, our code is partially based on the code from these projects:
 
 - **[Parallel Decoding Distillation](https://arxiv.org/abs/2607.26004)**: Few-step distillation of flow models with parallel output heads
 - **[DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio)**: Diffusion model library and the MiniMax-H3 pipeline
 
-## Citation
+<a name="citation"></a>
+
+## ![Citation](res/headings/citation.svg)
 
 If you find S2S3D useful for your research, please cite:
 
@@ -387,7 +429,9 @@ If you find S2S3D useful for your research, please cite:
 }
 ```
 
-## Contact
+<a name="contact"></a>
+
+## ![Contact](res/headings/contact.svg)
 
 For questions or issues:
 - Email: yuhengliu02@gmail.com

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="217" height="30" viewBox="0 0 217 30" role="img" aria-labelledby="title">
+  <title id="title">Environment Setup</title>
+  <rect x=".5" y=".5" width="216" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H208 M28 25.25H208" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H208 M28 25.25H208" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.5" y="3.5" width="17" height="13" rx="2"/><path d="m5 7 3 3-3 3 M10.5 13h4"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Environment Setup</text>
+</svg>

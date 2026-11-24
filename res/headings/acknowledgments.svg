@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="30" viewBox="0 0 204 30" role="img" aria-labelledby="title">
+  <title id="title">Acknowledgments</title>
+  <rect x=".5" y=".5" width="203" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H195 M28 25.25H195" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H195 M28 25.25H195" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 17 3.3 10.3C-1.4 5.4 5.8.2 10 6.1 14.2.2 21.4 5.4 16.7 10.3z"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Acknowledgments</text>
+</svg>

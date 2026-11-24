@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="52" viewBox="0 0 840 52" role="img" aria-labelledby="title">
+  <title id="title">Click to watch the 4K demo on YouTube</title>
+  <defs>
+    <radialGradient id="ground" cx="50%" cy="50%" r="66%">
+      <stop stop-color="#360d0b"/>
+      <stop offset=".65" stop-color="#1f0909"/>
+      <stop offset="1" stop-color="#100707"/>
+    </radialGradient>
+    <linearGradient id="tube">
+      <stop stop-color="#8f3026"/>
+      <stop offset=".17" stop-color="#ff8b66"/>
+      <stop offset=".5" stop-color="#ffc39a"/>
+      <stop offset=".83" stop-color="#ff8b66"/>
+      <stop offset="1" stop-color="#8f3026"/>
+    </linearGradient>
+    <path id="rails" d="M16 10h36l5-4h726l5 4h36 M16 42h36l5 4h726l5-4h36"/>
+  </defs>
+  <rect x=".5" y=".5" width="839" height="51" rx="9" fill="url(#ground)" stroke="#72231c"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#rails" stroke="#8b2118" stroke-width="5" opacity=".48"/>
+    <use xlink:href="#rails" stroke="url(#tube)" stroke-width="1.35"/>
+  </g>
+  <text x="420" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="31" font-weight="bold" fill="#ffd2b6" stroke="#d9543a" stroke-width=".45">Click to watch the 4K demo on YouTube</text>
+</svg>

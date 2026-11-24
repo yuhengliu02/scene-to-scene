@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="30" viewBox="0 0 112 30" role="img" aria-labelledby="title">
+  <title id="title">Updates</title>
+  <rect x=".5" y=".5" width="111" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H103 M28 25.25H103" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H103 M28 25.25H103" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m3 8 11-4v12L3 12z M5 13l1 4h3l-2-4 M17 7l1-1 M17 10h2 M17 13l1 1"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Updates</text>
+</svg>

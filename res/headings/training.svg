@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="30" viewBox="0 0 118 30" role="img" aria-labelledby="title">
+  <title id="title">Training</title>
+  <rect x=".5" y=".5" width="117" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H109 M28 25.25H109" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H109 M28 25.25H109" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h4m4 0h6 M3 10h9m4 0h1 M3 15h2m4 0h8"/><circle cx="9" cy="5" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="7" cy="15" r="2"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Training</text>
+</svg>

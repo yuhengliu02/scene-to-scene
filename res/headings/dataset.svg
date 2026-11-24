@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="30" viewBox="0 0 109 30" role="img" aria-labelledby="title">
+  <title id="title">Dataset</title>
+  <rect x=".5" y=".5" width="108" height="29" rx="9" fill="#210b09" stroke="#8e342b"/>
+  <path d="M28 4.75H100 M28 25.25H100" stroke="#76251b" stroke-width="2.5"/>
+  <path d="M28 4.75H100 M28 25.25H100" stroke="#ff8461" stroke-width=".8"/>
+  <g transform="translate(7 7) scale(.8)" fill="none" stroke="#ff946f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="10" cy="4.5" rx="7" ry="2.5"/><path d="M3 4.5v11c0 3.3 14 3.3 14 0v-11 M3 10c0 3.3 14 3.3 14 0"/>
+  </g>
+  <text x="29" y="20.8" font-family="'Bookman Old Style', 'URW Bookman', Georgia, serif" font-size="17" font-weight="bold"
+        letter-spacing=".16" fill="#ffd2b3" stroke="#d04a38" stroke-width=".28">Dataset</text>
+</svg>
