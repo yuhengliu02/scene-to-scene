@@ -3,7 +3,7 @@
 <h1>Scene-to-Scene Translation in 3D with Video Generative Priors</h1>
 
 
-[![Project Page](res/badges/project.svg)](PROJECT_PAGE_URL)
+[![Project Page](res/badges/project.svg)](https://yuheng.ink/project-page/scene-to-scene/)
 [![arXiv](res/badges/arxiv.svg)](ARXIV_URL)
 [![Hugging Face Models](res/badges/models.svg)](https://huggingface.co/Yuheng02/scene-to-scene)
 [![YouTube](res/badges/youtube.svg)](https://youtu.be/CqyH2YdvOxE)
