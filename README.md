@@ -5,7 +5,7 @@
 
 [![Project Page](res/badges/project.svg)](PROJECT_PAGE_URL)
 [![arXiv](res/badges/arxiv.svg)](ARXIV_URL)
-[![Hugging Face Models](res/badges/models.svg)](https://huggingface.co/Yuheng02/S2S3D)
+[![Hugging Face Models](res/badges/models.svg)](https://huggingface.co/Yuheng02/scene-to-scene)
 [![YouTube](res/badges/youtube.svg)](https://youtu.be/CqyH2YdvOxE)
 
 <p align="center">
@@ -121,7 +121,7 @@ python scripts/download/download_h3.py
 | Model | Base Model | Status |
 |---|---|---|
 | S2S3D Wan2.1-1.3B | Wan2.1-T2V-1.3B | ✅ Released |
-| S2S3D Wan2.1-14B | Wan2.1-T2V-14B | To be released on December 25, 2026 |
+| S2S3D Wan2.1-14B | Wan2.1-T2V-14B | To be released on January 31, 2027 |
 | S2S3D H3 Teacher | MiniMax-H3 Ref2VA | To be released after the paper is accepted |
 | S2S3D H3 Student | MiniMax-H3 Ref2VA | To be released after the paper is accepted |
 
@@ -130,12 +130,12 @@ python scripts/download/download_h3.py
 python scripts/download/download_s2s3d_models.py
 
 # Option 2: Manual download from Hugging Face
-# Visit: https://huggingface.co/Yuheng02/S2S3D
+# Visit: https://huggingface.co/Yuheng02/scene-to-scene
 # Download the following files:
-# - wan2.1-1.3b.safetensors → models/S2S3D/Wan2.1-1.3B/
-# - wan2.1-14b.safetensors  → models/S2S3D/Wan2.1-14B/
-# - h3-teacher.safetensors  → models/S2S3D/H3-Teacher/
-# - h3-student.safetensors  → models/S2S3D/H3-Student/
+# - s2s3d_wan21_1_3_lora.safetensors → models/S2S3D/s2s3d_wan21_1_3_lora/
+# - s2s3d_wan21_14_lora.safetensors  → models/S2S3D/s2s3d_wan21_14_lora/
+# - s2s3d_h3_lora.safetensors        → models/S2S3D/s2s3d_h3_lora/
+# - s2s3d_h3_pdd.safetensors         → models/S2S3D/s2s3d_h3_pdd/
 ```
 
 Final model directory structure:
@@ -148,14 +148,14 @@ models/
 │   └── MiniMax-H3/
 │       └── Ref2VA/
 └── S2S3D/
-    ├── Wan2.1-1.3B/
-    │   └── wan2.1-1.3b.safetensors
-    ├── Wan2.1-14B/
-    │   └── wan2.1-14b.safetensors
-    ├── H3-Teacher/
-    │   └── h3-teacher.safetensors
-    └── H3-Student/
-        └── h3-student.safetensors
+    ├── s2s3d_wan21_1_3_lora/
+    │   └── s2s3d_wan21_1_3_lora.safetensors
+    ├── s2s3d_wan21_14_lora/
+    │   └── s2s3d_wan21_14_lora.safetensors
+    ├── s2s3d_h3_lora/
+    │   └── s2s3d_h3_lora.safetensors
+    └── s2s3d_h3_pdd/
+        └── s2s3d_h3_pdd.safetensors
 ```
 
 <a name="dataset"></a>
@@ -246,7 +246,7 @@ All models take the same inputs, read from a clip folder:
 # Basic usage
 python scripts/inference/infer_wan.py \
   --config configs/wan21_1p3b.yaml \
-  --ckpt_path models/S2S3D/Wan2.1-1.3B/wan2.1-1.3b.safetensors \
+  --ckpt_path models/S2S3D/s2s3d_wan21_1_3_lora/s2s3d_wan21_1_3_lora.safetensors \
   --clip_dir data/DL3DV-S2S3D \
   --depth vda \
   --num_frames 81 \
@@ -265,7 +265,7 @@ python scripts/inference/infer_wan.py \
 ```bash
 python scripts/inference/infer_wan.py \
   --config configs/wan21_14b.yaml \
-  --ckpt_path models/S2S3D/Wan2.1-14B/wan2.1-14b.safetensors \
+  --ckpt_path models/S2S3D/s2s3d_wan21_14_lora/s2s3d_wan21_14_lora.safetensors \
   --clip_dir data/DL3DV-S2S3D \
   --depth vda \
   --num_frames 81 \
@@ -290,7 +290,7 @@ python scripts/inference/infer_wan.py \
 ```bash
 python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
-  --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
+  --lora_path models/S2S3D/s2s3d_h3_lora/s2s3d_h3_lora.safetensors \
   --clip_dir data/DL3DV-S2S3D \
   --depth vda \
   --num_inference_steps 50 \
@@ -309,8 +309,8 @@ The Student is distilled from the Teacher and generates a 124-frame clip in 8 or
 ```bash
 python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
-  --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
-  --pdd_path models/S2S3D/H3-Student/h3-student.safetensors \
+  --lora_path models/S2S3D/s2s3d_h3_lora/s2s3d_h3_lora.safetensors \
+  --pdd_path models/S2S3D/s2s3d_h3_pdd/s2s3d_h3_pdd.safetensors \
   --clip_dir data/DL3DV-S2S3D \
   --depth vda \
   --num_inference_steps 8 \

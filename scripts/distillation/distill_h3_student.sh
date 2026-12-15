@@ -35,7 +35,7 @@ echo ""
 
 DATA_ROOT=${DATA_ROOT:-"data/DL3DV-S2S3D"}
 H3_ROOT=${H3_ROOT:-"models/MiniMaxAI/MiniMax-H3"}
-TEACHER_LORA=${TEACHER_LORA:-"models/S2S3D/H3-Teacher/h3-teacher.safetensors"}
+TEACHER_LORA=${TEACHER_LORA:-"models/S2S3D/s2s3d_h3_lora/s2s3d_h3_lora.safetensors"}
 OUTPUT_PATH=${OUTPUT_PATH:-"./output/h3_student"}
 
 echo "[INFO] Starting distillation..."

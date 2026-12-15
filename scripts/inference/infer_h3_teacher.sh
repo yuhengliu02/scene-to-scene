@@ -4,7 +4,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.."
 
 python scripts/inference/infer_h3.py \
   --h3_root models/MiniMaxAI/MiniMax-H3 \
-  --lora_path models/S2S3D/H3-Teacher/h3-teacher.safetensors \
+  --lora_path models/S2S3D/s2s3d_h3_lora/s2s3d_h3_lora.safetensors \
   --clip_dir data/DL3DV-S2S3D \
   --depth vda \
   --num_inference_steps 50 \
