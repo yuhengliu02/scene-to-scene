@@ -21,13 +21,13 @@
 
 </div>
 
-https://github.com/user-attachments/assets/5bb9a8da-589d-4e71-a593-1a54826abd30
+https://github.com/user-attachments/assets/6297a8e4-eac4-4ecd-9a26-85c404d095e0
 
 <a name="updates"></a>
 
 ## ![Updates](res/headings/updates.svg)
 
-- **[2026-11]** 🎉 Initial release of code and the Wan2.1-1.3B model
+- **[2026-12]** 🎉 Initial release of code and the Wan2.1-1.3B model
 
 
 <a name="introduction"></a>
