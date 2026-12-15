@@ -33,12 +33,14 @@ def read_ply(path):
     return np.fromfile(path, dtype=dtype, count=count, offset=offset)
 
 
-def write_ply(path, means, f_dc, opacity, scales, quats):
+def write_ply(path, means, f_dc, opacity, scales, quats, f_rest=None):
     count = len(means)
-    cols = np.concatenate([means, np.zeros((count, 3), np.float32), f_dc, np.reshape(opacity, (count, 1)),
-                           scales, quats], 1).astype("<f4")
+    rest = [] if f_rest is None else [np.reshape(f_rest, (count, -1))]
+    cols = np.concatenate([means, np.zeros((count, 3), np.float32), f_dc] + rest +
+                          [np.reshape(opacity, (count, 1)), scales, quats], 1).astype("<f4")
+    names = PLY_PROPS[:9] + tuple(f"f_rest_{i}" for i in range(rest[0].shape[1] if rest else 0)) + PLY_PROPS[9:]
     header = ["ply", "format binary_little_endian 1.0", f"element vertex {count}"]
-    header += [f"property float {p}" for p in PLY_PROPS] + ["end_header"]
+    header += [f"property float {p}" for p in names] + ["end_header"]
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     tmp = str(path) + ".part"
     with open(tmp, "wb") as f:
@@ -123,6 +125,7 @@ class ColorPainter:
         self.ow, self.oh = int(opt_wh[0]), int(opt_wh[1])
         self.pool = []
         self.rng = random.Random(seed)
+        self.step = 0
         self.opt = torch.optim.Adam([{"params": [self.f_dc], "lr": float(lr)}])
 
     def add(self, w2c, K, image, image_wh):
@@ -142,18 +145,26 @@ class ColorPainter:
                                   sh_degree=0, render_mode="RGB")
         return out[..., :3].clamp(0, 1)
 
-    def optimize(self, iters):
+    def select(self, n, anchor_every=0, n_anchors=0):
+        if n <= self.batch:
+            return list(range(n))
+        if anchor_every and 0 < n_anchors < n:
+            sel = [(self.step // int(anchor_every)) % int(n_anchors)] if self.step % int(anchor_every) == 0 else []
+            rest = list(range(int(n_anchors), n))
+            count = self.batch - len(sel)
+            return sel + (rest if len(rest) <= count else self.rng.sample(rest, count))
+        sel = self.rng.sample(range(n), self.batch)
+        if (n - 1) not in sel:
+            sel[0] = n - 1
+        return sel
+
+    def optimize(self, iters, anchor_every=0, n_anchors=0):
         n = len(self.pool)
         if n == 0:
             return 0.0
         value = 0.0
         for _ in range(int(iters)):
-            if n <= self.batch:
-                sel = list(range(n))
-            else:
-                sel = self.rng.sample(range(n), self.batch)
-                if (n - 1) not in sel:
-                    sel[0] = n - 1
+            sel = self.select(n, anchor_every, n_anchors)
             w2cs = torch.stack([self.pool[i][0] for i in sel])
             Ks = torch.stack([self.pool[i][1] for i in sel])
             gt = torch.stack([self.pool[i][2].permute(2, 0, 1) for i in sel])
@@ -162,6 +173,7 @@ class ColorPainter:
             self.opt.zero_grad()
             loss.backward()
             self.opt.step()
+            self.step += 1
             value = loss.item()
         return value
 
