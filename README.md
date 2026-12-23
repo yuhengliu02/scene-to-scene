@@ -4,7 +4,7 @@
 
 
 [![Project Page](res/badges/project.svg)](https://yuheng.ink/project-page/scene-to-scene/)
-[![arXiv](res/badges/arxiv.svg)](ARXIV_URL)
+[![arXiv](res/badges/arxiv.svg)](https://arxiv.org/abs/2612.36757)
 [![Hugging Face Models](res/badges/models.svg)](https://huggingface.co/Yuheng02/scene-to-scene)
 [![YouTube](res/badges/youtube.svg)](https://youtu.be/CqyH2YdvOxE)
 
@@ -500,11 +500,14 @@ We thank the following projects for their inspiring work, our code is partially 
 If you find S2S3D useful for your research, please cite:
 
 ```bibtex
-@article{s2s3d2026,
+@misc{liu2026scenetoscenetranslation3dvideo,
   title={Scene-to-Scene Translation in 3D with Video Generative Priors},
   author={Yuheng Liu and Xinke Li and Lingxiao Li and Ning Yu and Xiaohui Xie and Paul Debevec and Roshni Cooper and Yiwei Zhao},
-  journal={JOURNAL},
-  year={2026}
+  year={2026},
+  eprint={2612.36757},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.36757}
 }
 ```
 
